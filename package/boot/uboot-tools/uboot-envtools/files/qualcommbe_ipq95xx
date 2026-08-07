@@ -1,9 +1,4 @@
-[ -e /etc/config/ubootenv ] && exit 0
-
 touch /etc/config/ubootenv
-
-. /lib/uboot-envtools.sh
-. /lib/functions.sh
 
 board=$(board_name)
 
@@ -15,9 +10,14 @@ askey,sbe1v1k)
 linksys,ln6001)
 	ubootenv_add_mmc "u_env" "" "0x0" "0x40000" "0x40000"
 	;;
+jiorouter,ax6000-jidu6j11-6111|\
+jiorouter,ax6000-jidu6j11-6411|\
+jiorouter,ax6000-jidu6j11-6611|\
+jiorouter,ax6000-jidu6j11-6811|\
+jiorouter,ax6000-jidu6j11-6911)
+	ubootenv_add_mtd "0:APPSBLENV" "0x0" "0x40000" "0x20000"
+	;;
 esac
 
 config_load ubootenv
-config_foreach ubootenv_add_app_config
-
-exit 0
+config_foreach ubootenv_add_uci ubootenv
