@@ -103,33 +103,10 @@
 		regulator-name = "vdd_usb_phy";
 	};
 
-	reserved-memory {
-		q6_region: wcnss@4ab00000 {
-			no-map;
-			reg = <0x0 0x4ab00000 0x0 0x2d00000>;
-		};
-	};
+};
 
-	wcss_smp2p: smp2p-wcss {
-		compatible = "qcom,smp2p";
-		qcom,smem = <435>, <428>;
-		interrupt-parent = <&intc>;
-		interrupts = <GIC_SPI 322 IRQ_TYPE_EDGE_RISING>;
-		mboxes = <&apcs_glb 9>;
-		qcom,local-pid = <0>;
-		qcom,remote-pid = <1>;
-
-		wcss_smp2p_out: master-kernel {
-			qcom,entry-name = "master-kernel";
-			#qcom,smem-state-cells = <1>;
-		};
-
-		wcss_smp2p_in: slave-kernel {
-			qcom,entry-name = "slave-kernel";
-			interrupt-controller;
-			#interrupt-cells = <2>;
-		};
-	};
+&q6_region {
+	reg = <0x0 0x4ab00000 0x0 0x2d00000>;
 };
 
 &cpu_opp_table {
@@ -696,8 +673,7 @@
 	clock-frequency = <24000000>;
 };
 
-&soc {
-	q6v5_wcss: remoteproc@cd00000 {
+&q6v5_wcss {
 		compatible = "qcom,ipq9574-wcss-pil";
 		reg = <0x0cd00000 0x4040>,
 		      <0x004ab000 0x20>;
@@ -705,10 +681,10 @@
 		qca,auto-restart;
 		qca,extended-intc;
 		interrupts-extended = <&intc GIC_SPI 325 IRQ_TYPE_EDGE_RISING>,
-				      <&wcss_smp2p_in 0 IRQ_TYPE_NONE>,
-				      <&wcss_smp2p_in 1 IRQ_TYPE_NONE>,
-				      <&wcss_smp2p_in 2 IRQ_TYPE_NONE>,
-				      <&wcss_smp2p_in 3 IRQ_TYPE_NONE>;
+				      <&smp2p_wcss_in 0 IRQ_TYPE_NONE>,
+				      <&smp2p_wcss_in 1 IRQ_TYPE_NONE>,
+				      <&smp2p_wcss_in 2 IRQ_TYPE_NONE>,
+				      <&smp2p_wcss_in 3 IRQ_TYPE_NONE>;
 		interrupt-names = "wdog",
 				  "fatal",
 				  "ready",
@@ -747,7 +723,7 @@
 			      "wcss_ahb_s",
 			      "wcss_axi_m";
 		qcom,halt-regs = <&tcsr 0x18000 0x1b000 0xe000>;
-		qcom,smem-states = <&wcss_smp2p_out 0>, <&wcss_smp2p_out 1>;
+		qcom,smem-states = <&smp2p_wcss_out 0>, <&smp2p_wcss_out 1>;
 		qcom,smem-state-names = "shutdown", "stop";
 		memory-region = <&q6_region>;
 		status = "okay";
@@ -763,7 +739,7 @@
 		};
 	};
 
-	wifi0: wifi@c000000 {
+&wifi0 {
 		compatible = "qcom,ipq9574-wifi";
 		reg = <0x0c000000 0x2000000>;
 		qcom,rproc = <&q6v5_wcss>;
@@ -879,4 +855,3 @@
 				  "tcl2host-status-ring";
 		status = "okay";
 	};
-};
