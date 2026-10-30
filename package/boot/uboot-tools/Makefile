@@ -100,7 +100,7 @@ endef
 
 define Package/fit-check-sign/install
 	$(INSTALL_DIR) $(1)/usr/bin
-	$(INSTALL_BIN) $(PKG_BUILD_DIR)/tools/fit_check_sign $(1)/usr/bin
+	[ -f $(PKG_BUILD_DIR)/tools/fit_check_sign ] && $(INSTALL_BIN) $(PKG_BUILD_DIR)/tools/fit_check_sign $(1)/usr/bin || true
 endef
 
 define Package/uboot-envtools/install
