@@ -72,7 +72,7 @@ define Device/jiorouter_ax6000-jidu6j11
 		ipq-wifi-jiorouter_ax6000-jidu6j11 \
 		uboot-envtools kmod-leds-gpio kmod-gpio-button-hotplug \
 		kmod-qcom-ppe kmod-usb3 kmod-usb-dwc3 kmod-usb-dwc3-qcom \
-		kmod-ledtrig-netdev
+		kmod-ledtrig-netdev tailscale luci-app-tailscale-community watchcat luci-app-watchcat btop
 endef
 
 define Device/jiorouter_ax6000-jidu6j11-6111
