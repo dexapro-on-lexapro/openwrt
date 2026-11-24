@@ -64,48 +64,31 @@ define Device/jiorouter_ax6000-jidu6j11
 	$(call Device/UbiFit)
 	DEVICE_VENDOR := JioRouter
 	DEVICE_MODEL := AX6000
+	DEVICE_VARIANT := JIDU6J11 Series
+	DEVICE_ALT0_VENDOR := JioRouter
+	DEVICE_ALT0_MODEL := AX6000
+	DEVICE_ALT0_VARIANT := JIDU6111
+	DEVICE_ALT1_VENDOR := JioRouter
+	DEVICE_ALT1_MODEL := AX6000
+	DEVICE_ALT1_VARIANT := JIDU6411
+	DEVICE_ALT2_VENDOR := JioRouter
+	DEVICE_ALT2_MODEL := AX6000
+	DEVICE_ALT2_VARIANT := JIDU6611
+	DEVICE_ALT3_VENDOR := JioRouter
+	DEVICE_ALT3_MODEL := AX6000
+	DEVICE_ALT3_VARIANT := JIDU6811
+	DEVICE_ALT4_VENDOR := JioRouter
+	DEVICE_ALT4_MODEL := AX6000
+	DEVICE_ALT4_VARIANT := JIDU6911
 	SOC := ipq9554
 	BLOCKSIZE := 128k
 	PAGESIZE := 2048
+	DEVICE_DTS := ipq9554-jiorouter-ax6000-jidu6j11
 	DEVICE_PACKAGES := kmod-ath11k-ahb kmod-ath11k kmod-ath11k-pci \
 		ath11k-firmware-ipq9574 ath11k-firmware-qcn9074 \
 		ipq-wifi-jiorouter_ax6000-jidu6j11 \
 		uboot-envtools kmod-leds-gpio kmod-gpio-button-hotplug \
 		kmod-qcom-ppe kmod-usb3 kmod-usb-dwc3 kmod-usb-dwc3-qcom \
-		kmod-ledtrig-netdev tailscale luci-app-tailscale-community watchcat luci-app-watchcat btop
+		kmod-ledtrig-netdev tailscale watchcat btop
 endef
-
-define Device/jiorouter_ax6000-jidu6j11-6111
-	$(call Device/jiorouter_ax6000-jidu6j11)
-	DEVICE_VARIANT := JIDU6J11-6111
-	DEVICE_DTS := ipq9554-jiorouter-ax6000-jidu6j11-6111
-endef
-TARGET_DEVICES += jiorouter_ax6000-jidu6j11-6111
-
-define Device/jiorouter_ax6000-jidu6j11-6411
-	$(call Device/jiorouter_ax6000-jidu6j11)
-	DEVICE_VARIANT := JIDU6J11-6411
-	DEVICE_DTS := ipq9554-jiorouter-ax6000-jidu6j11-6411
-endef
-TARGET_DEVICES += jiorouter_ax6000-jidu6j11-6411
-
-define Device/jiorouter_ax6000-jidu6j11-6611
-	$(call Device/jiorouter_ax6000-jidu6j11)
-	DEVICE_VARIANT := JIDU6J11-6611
-	DEVICE_DTS := ipq9554-jiorouter-ax6000-jidu6j11-6611
-endef
-TARGET_DEVICES += jiorouter_ax6000-jidu6j11-6611
-
-define Device/jiorouter_ax6000-jidu6j11-6811
-	$(call Device/jiorouter_ax6000-jidu6j11)
-	DEVICE_VARIANT := JIDU6J11-6811
-	DEVICE_DTS := ipq9554-jiorouter-ax6000-jidu6j11-6811
-endef
-TARGET_DEVICES += jiorouter_ax6000-jidu6j11-6811
-
-define Device/jiorouter_ax6000-jidu6j11-6911
-	$(call Device/jiorouter_ax6000-jidu6j11)
-	DEVICE_VARIANT := JIDU6J11-6911
-	DEVICE_DTS := ipq9554-jiorouter-ax6000-jidu6j11-6911
-endef
-TARGET_DEVICES += jiorouter_ax6000-jidu6j11-6911
+TARGET_DEVICES += jiorouter_ax6000-jidu6j11
