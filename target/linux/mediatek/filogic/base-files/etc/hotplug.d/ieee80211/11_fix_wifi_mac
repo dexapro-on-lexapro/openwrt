@@ -180,7 +180,12 @@ case "$board" in
 		[ "$PHYNBR" = "0" ] && macaddr_add $addr 2 > /sys${DEVPATH}/macaddress
 		[ "$PHYNBR" = "1" ] && macaddr_add $addr 3 > /sys${DEVPATH}/macaddress
 		;;
-	jiorouter,ax6000-jidu6j01)
+	jiorouter,ax6000-jidu6j01|\
+	jiorouter,ax6000-jidu6201|\
+	jiorouter,ax6000-jidu6401|\
+	jiorouter,ax6000-jidu6601|\
+	jiorouter,ax6000-jidu6701|\
+	jiorouter,ax6000-jidu6801)
 		mfg_dev=$(find_mtd_chardev "MFG")
 		[ -z "$mfg_dev" ] && exit 0
 		model=$(dd if="$mfg_dev" bs=1024 count=1 2>/dev/null | strings | grep -o -m1 'JIDU[0-9A-Z][0-9A-Z]*')

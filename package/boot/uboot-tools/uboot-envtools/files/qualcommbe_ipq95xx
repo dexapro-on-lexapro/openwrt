@@ -10,11 +10,14 @@ askey,sbe1v1k)
 linksys,ln6001)
 	ubootenv_add_mmc "u_env" "" "0x0" "0x40000" "0x40000"
 	;;
-jiorouter,ax6000-jidu6j11-6111|\
-jiorouter,ax6000-jidu6j11-6411|\
-jiorouter,ax6000-jidu6j11-6611|\
-jiorouter,ax6000-jidu6j11-6811|\
-jiorouter,ax6000-jidu6j11-6911)
+jiorouter,ax6000-jidu6j11|\
+jiorouter,ax6000-jidu6111|\
+jiorouter,ax6000-jidu6411|\
+jiorouter,ax6000-jidu6611|\
+jiorouter,ax6000-jidu6711|\
+jiorouter,ax6000-jidu6811|\
+jiorouter,ax6000-jidu6911|\
+jiorouter,ax6000-jidu6j11-*)
 	ubootenv_add_mtd "0:APPSBLENV" "0x0" "0x40000" "0x20000"
 	;;
 esac

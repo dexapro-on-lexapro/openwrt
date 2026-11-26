@@ -76,10 +76,40 @@ define Device/jiorouter_ax6000-jidu6j11
 	DEVICE_ALT2_VARIANT := JIDU6611
 	DEVICE_ALT3_VENDOR := JioRouter
 	DEVICE_ALT3_MODEL := AX6000
-	DEVICE_ALT3_VARIANT := JIDU6811
+	DEVICE_ALT3_VARIANT := JIDU6711
 	DEVICE_ALT4_VENDOR := JioRouter
 	DEVICE_ALT4_MODEL := AX6000
-	DEVICE_ALT4_VARIANT := JIDU6911
+	DEVICE_ALT4_VARIANT := JIDU6811
+	DEVICE_ALT5_VENDOR := JioRouter
+	DEVICE_ALT5_MODEL := AX6000
+	DEVICE_ALT5_VARIANT := JIDU6911
+	SUPPORTED_DEVICES := \
+		jiorouter,ax6000-jidu6j11 \
+		jiorouter,ax6000-jidu6111 \
+		jiorouter,ax6000-jidu6411 \
+		jiorouter,ax6000-jidu6611 \
+		jiorouter,ax6000-jidu6711 \
+		jiorouter,ax6000-jidu6811 \
+		jiorouter,ax6000-jidu6911 \
+		jiorouter,ax6000-jidu6j11-6111 \
+		jiorouter,ax6000-jidu6j11-6411 \
+		jiorouter,ax6000-jidu6j11-6611 \
+		jiorouter,ax6000-jidu6j11-6711 \
+		jiorouter,ax6000-jidu6j11-6811 \
+		jiorouter,ax6000-jidu6j11-6911
+	SYSUPGRADE_BOARD_ALIASES := \
+		jiorouter_ax6000-jidu6111 \
+		jiorouter_ax6000-jidu6411 \
+		jiorouter_ax6000-jidu6611 \
+		jiorouter_ax6000-jidu6711 \
+		jiorouter_ax6000-jidu6811 \
+		jiorouter_ax6000-jidu6911 \
+		jiorouter_ax6000-jidu6j11-6111 \
+		jiorouter_ax6000-jidu6j11-6411 \
+		jiorouter_ax6000-jidu6j11-6611 \
+		jiorouter_ax6000-jidu6j11-6711 \
+		jiorouter_ax6000-jidu6j11-6811 \
+		jiorouter_ax6000-jidu6j11-6911
 	SOC := ipq9554
 	BLOCKSIZE := 128k
 	PAGESIZE := 2048

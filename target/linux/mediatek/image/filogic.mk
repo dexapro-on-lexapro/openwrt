@@ -2409,6 +2409,18 @@ define Device/jiorouter_ax6000-jidu6j01
   DEVICE_ALT4_VENDOR := JioRouter
   DEVICE_ALT4_MODEL := AX6000
   DEVICE_ALT4_VARIANT := JIDU6801
+  SUPPORTED_DEVICES += \
+	jiorouter,ax6000-jidu6201 \
+	jiorouter,ax6000-jidu6401 \
+	jiorouter,ax6000-jidu6601 \
+	jiorouter,ax6000-jidu6701 \
+	jiorouter,ax6000-jidu6801
+  SYSUPGRADE_BOARD_ALIASES := \
+	jiorouter_ax6000-jidu6201 \
+	jiorouter_ax6000-jidu6401 \
+	jiorouter_ax6000-jidu6601 \
+	jiorouter_ax6000-jidu6701 \
+	jiorouter_ax6000-jidu6801
   DEVICE_DTS := mt7986a-jiorouter-ax6000-jidu6j01
   DEVICE_DTS_DIR := ../dts
   DEVICE_PACKAGES := kmod-usb3 kmod-mt7915e kmod-mt7986-firmware mt7986-wo-firmware

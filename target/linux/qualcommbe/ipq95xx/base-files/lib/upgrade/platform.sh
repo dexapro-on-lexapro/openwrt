@@ -33,11 +33,23 @@ platform_check_image() {
 		}
 		return 0
 		;;
-	jiorouter,ax6000-jidu6j11-6111|\
-	jiorouter,ax6000-jidu6j11-6411|\
-	jiorouter,ax6000-jidu6j11-6611|\
-	jiorouter,ax6000-jidu6j11-6811|\
-	jiorouter,ax6000-jidu6j11-6911)
+	jiorouter,ax6000-jidu6j11|\
+	jiorouter,ax6000-jidu6111|\
+	jiorouter,ax6000-jidu6411|\
+	jiorouter,ax6000-jidu6611|\
+	jiorouter,ax6000-jidu6711|\
+	jiorouter,ax6000-jidu6811|\
+	jiorouter,ax6000-jidu6911|\
+	jiorouter,ax6000-jidu6j11-*)
+		if nand_do_platform_check "$board" "$1" 2>/dev/null; then
+			return 0
+		fi
+		local cmd="$(identify_if_gzip "$1")cat"
+		local alias_ctrl="$($cmd < "$1" 2>/dev/null | tar tf - 2>/dev/null | grep -m 1 '^sysupgrade-jiorouter_ax6000-jidu6.*11/CONTROL$')"
+		if [ -n "$alias_ctrl" ]; then
+			nand_verify_tar_file "$1" "$cmd"
+			return $?
+		fi
 		nand_do_platform_check "$board" "$1"
 		return $?
 		;;
@@ -49,11 +61,14 @@ platform_check_image() {
 
 platform_do_upgrade() {
 	case "$(board_name)" in
-	jiorouter,ax6000-jidu6j11-6111|\
-	jiorouter,ax6000-jidu6j11-6411|\
-	jiorouter,ax6000-jidu6j11-6611|\
-	jiorouter,ax6000-jidu6j11-6811|\
-	jiorouter,ax6000-jidu6j11-6911)
+	jiorouter,ax6000-jidu6j11|\
+	jiorouter,ax6000-jidu6111|\
+	jiorouter,ax6000-jidu6411|\
+	jiorouter,ax6000-jidu6611|\
+	jiorouter,ax6000-jidu6711|\
+	jiorouter,ax6000-jidu6811|\
+	jiorouter,ax6000-jidu6911|\
+	jiorouter,ax6000-jidu6j11-*)
 		jiorouter_initial_setup || return 1
 		CI_UBIPART="ubi"
 		nand_do_upgrade "$1"

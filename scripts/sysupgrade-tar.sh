@@ -6,6 +6,7 @@ board=""
 kernel=""
 rootfs=""
 dtb=""
+aliases=""
 outfile=""
 err=""
 
@@ -31,6 +32,12 @@ while [ "$1" ]; do
 		;;
 	"--dtb")
 		dtb="$2"
+		shift
+		shift
+		continue
+		;;
+	"--aliases")
+		aliases="$2"
 		shift
 		shift
 		continue
@@ -80,7 +87,23 @@ if [ -n "$SOURCE_DATE_EPOCH" ]; then
 	mtime="--mtime=@${SOURCE_DATE_EPOCH}"
 fi
 
-(cd "$tmpdir"; tar --sort=name --owner=0 --group=0 --numeric-owner -cvf sysupgrade.tar sysupgrade-${board} ${mtime})
+tar_entries="sysupgrade-${board}"
+tar_opts=""
+if [ -n "$aliases" ]; then
+	tar_opts="--no-recursion"
+	for entry in "${tmpdir}/sysupgrade-${board}"/*; do
+		[ -e "$entry" ] && tar_entries="${tar_entries} sysupgrade-${board}/$(basename "$entry")"
+	done
+	for alias in $aliases; do
+		alias="$(printf '%s' "$alias" | tr ',' '_')"
+		[ -n "$alias" ] && [ "$alias" != "$board" ] || continue
+		mkdir -p "${tmpdir}/sysupgrade-${alias}"
+		echo "BOARD=${alias}" > "${tmpdir}/sysupgrade-${alias}/CONTROL"
+		tar_entries="${tar_entries} sysupgrade-${alias}/CONTROL"
+	done
+fi
+
+(cd "$tmpdir"; tar --sort=name --owner=0 --group=0 --numeric-owner ${tar_opts} -cvf sysupgrade.tar ${tar_entries} ${mtime})
 err="$?"
 if [ -e "$tmpdir/sysupgrade.tar" ]; then
 	cp "$tmpdir/sysupgrade.tar" "$outfile"

@@ -307,7 +307,12 @@ platform_do_upgrade() {
 	huasifei,wh3000-pro-nand|\
 	huasifei,wh3000r-nand|\
 	jiorouter,ax6000-jidu6101|\
-	jiorouter,ax6000-jidu6j01)
+	jiorouter,ax6000-jidu6j01|\
+	jiorouter,ax6000-jidu6201|\
+	jiorouter,ax6000-jidu6401|\
+	jiorouter,ax6000-jidu6601|\
+	jiorouter,ax6000-jidu6701|\
+	jiorouter,ax6000-jidu6801)
 		CI_UBIPART="ubi"
 		nand_do_upgrade "$1"
 		;;
@@ -493,6 +498,24 @@ platform_check_image() {
 
 		return 0
 		;;
+	jiorouter,ax6000-jidu6j01|\
+	jiorouter,ax6000-jidu6201|\
+	jiorouter,ax6000-jidu6401|\
+	jiorouter,ax6000-jidu6601|\
+	jiorouter,ax6000-jidu6701|\
+	jiorouter,ax6000-jidu6801)
+		if nand_do_platform_check "$board" "$1" 2>/dev/null; then
+			return 0
+		fi
+		local cmd="$(identify_if_gzip "$1")cat"
+		local alias_ctrl="$($cmd < "$1" 2>/dev/null | tar tf - 2>/dev/null | grep -m 1 '^sysupgrade-jiorouter_ax6000-jidu6[24678j]01/CONTROL$')"
+		if [ -n "$alias_ctrl" ]; then
+			nand_verify_tar_file "$1" "$cmd"
+			return $?
+		fi
+		nand_do_platform_check "$board" "$1"
+		return $?
+		;;
 	*)
 		nand_do_platform_check "$board" "$1"
 		return $?
@@ -580,7 +603,12 @@ platform_pre_upgrade() {
 			fw_setenv bootmenu_delay 3
 		;;
 	jiorouter,ax6000-jidu6101|\
-	jiorouter,ax6000-jidu6j01)
+	jiorouter,ax6000-jidu6j01|\
+	jiorouter,ax6000-jidu6201|\
+	jiorouter,ax6000-jidu6401|\
+	jiorouter,ax6000-jidu6601|\
+	jiorouter,ax6000-jidu6701|\
+	jiorouter,ax6000-jidu6801)
 		jiorouter_initial_setup
 		;;
 	xiaomi,mi-router-ax3000t|\

@@ -755,6 +755,7 @@ define Build/sysupgrade-tar
 		--kernel $(call param_get_default,kernel,$(1),$(IMAGE_KERNEL)) \
 		--rootfs $(call param_get_default,rootfs,$(1),$(IMAGE_ROOTFS)) \
 		$(if $(dtb),--dtb $(dtb)) \
+		$(if $(strip $(SYSUPGRADE_BOARD_ALIASES)),--aliases "$(strip $(SYSUPGRADE_BOARD_ALIASES))") \
 		$@
 endef
 
